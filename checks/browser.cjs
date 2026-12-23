@@ -6,7 +6,8 @@ const {resolve} = require('node:path')
 const records = require('./traces.json')
 
 async function test() {
-  const browser = await chromium.launch({headless:true,channel:'chrome'})
+  const browser = await chromium.launch({headless:true, ...(process.env.CHROME_BIN
+    ? {executablePath:process.env.CHROME_BIN} : {channel:'chrome'})})
   try {
     const page = await browser.newPage({offline:true})
     page.setDefaultTimeout(4500)
@@ -55,6 +56,33 @@ async function test() {
         }
       }
       console.log('PASS 24 traces, piles, altered word, tie and reversals at',width)
+    }
+    await page.goto(pathToFileURL(resolve(__dirname,'../examples/recording.html')).href)
+    for (const width of [320,390,760,1180]) {
+      await page.setViewportSize({width, height:840})
+      for (const mode of ['reference','left','right','turns']) {
+        await page.click('[data-mode="'+mode+'"]')
+        await page.uncheck('#sources')
+        const good = mode === 'reference' || mode === 'turns'
+        assert.equal(await text('bits'),good?'48/48':'47/48')
+        assert.equal(await text('destinations'),'16/16')
+        assert.equal(await text('answers'),good?'4/4':'3/4')
+        for (const [ab,rows] of Object.entries(records['76657'])) {
+          const frames = await page.locator('#runs tr[data-input="'+ab+'"] td').allTextContents()
+          const expected = rows.map(r => r.slice(1).join(''))
+          if ((mode === 'left' && ab === '01') || (mode === 'right' && ab === '10')) {
+            expected[3] = expected[3].slice(0,2)+'0'
+          }
+          assert.deepEqual(frames,[...expected,expected[3][2]])
+        }
+        await page.check('#sources')
+        const changed = await page.locator('#runs .source.miss').allTextContents()
+        const pairs = {reference:[],left:['AA','AA','AA','AA'],right:['BB','BB','BB','BB'],
+                       turns:['BB','BB','AA','AA']}
+        assert.deepEqual(changed,pairs[mode])
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      }
+      console.log('PASS Study 07 recordings and source addresses at',width)
     }
     assert.deepEqual(errors,[])
     console.log('PASS offline interaction')

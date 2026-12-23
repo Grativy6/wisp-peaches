@@ -1,8 +1,10 @@
 # WISP PEACHES
 
-**World-Inspected System of Proofs** · [Offline lab](examples/index.html) · [Six studies](STUDIES.md) · [Source map](MAP.md) · [Checks](#run-the-checks)
+**World-Inspected System of Proofs** · [Offline lab](examples/index.html) · [Seven studies](STUDIES.md) · [Source map](MAP.md) · [Checks](#run-the-checks)
 
 What can the next person recover from the evidence you kept? WISP starts with a tiny machine that reads two bits and writes one answer. You can see every instruction, try an incorrect program, and check what the answer actually tells you.
+
+**[07 · Watch the last write](examples/recording.html)** — Two failing programs take turns. Between them they match all 48 recorded cell values and all 16 write destinations of a winner. Open the page locally and check **Show source addresses** to catch them. [Read the argument](STUDIES.md#study-07) · [Lean proof](lean/Switch.lean)
 
 ## Try two divisions of 17
 
@@ -73,15 +75,15 @@ python3 -B replay.py --lean-only
 python3 -B replay.py --films --kernels
 ```
 
-- **Page.** Rebuild the reader in memory and check all 96 post-write states against a separate Boolean calculation. Optional interaction checks use `node checks/browser.cjs` with Playwright and Chrome.
-- **Rust.** Recreate the saved traces. Try every 17-bit encoding, all legal programs on all inputs, the three host questions, the history census, the deliberate switch and the refusal and consent controls. Tested with rustc 1.99.1.
-- **Lean.** Use [the pinned version](lean-toolchain), 4.37.0-rc1. The base replay checks 60 named results, including the new criterion for a unique pairing. Add `--films` for the eight longer full-history results. No Mathlib dependency.
+- **Page.** Rebuild the reader in memory and check all 96 post-write states against a separate Boolean calculation. Optional interaction checks for both labs use `node checks/browser.cjs` with Playwright and Chrome. Set `CHROME_BIN` to use a local Chromium executable.
+- **Rust.** Recreate the saved traces. Try every 17-bit encoding, all legal programs on all inputs, the three host questions, the history census, both switching examples and the refusal and consent controls. Study 07 was tested with rustc 1.100.1.
+- **Lean.** Use [the pinned version](lean-toolchain), 4.37.0-rc1. The base replay checks 72 named results, including the recording proof in Study 07. Add `--films` for the eight longer full-history results. No Mathlib dependency.
 - **Combined.** Plain `python3 -B replay.py` runs the base Lean and Rust checks. The last command above adds the history proofs and passes each of two exports through `leanchecker` and `lean4lean`. This option also needs `leanexport` and both readers on the path. See the [result inventory](checks/theorems.txt).
 
 ## What the result establishes
 
-Lean proves statements about the specified machine. The Rust tests exercise a separate implementation. The offline page uses [recorded Rust traces](checks/traces.json). Both proof readers see the same exported terms. None of these checks establishes how the real input bits were obtained, which binary ran elsewhere, or whether someone was free to make a choice.
+Lean proves statements about the specified machine. The Rust tests exercise a separate implementation. The division lab uses [recorded Rust traces](checks/traces.json). The Study 07 lab runs its own interpreter in the browser. Both proof readers see the same exported terms. None of these checks establishes how the real input bits were obtained, which binary ran elsewhere, or whether someone was free to make a choice.
 
-A collision supplies two concrete histories that make a requested answer impossible from the specified observation alone. A timeout leaves the question open. [Follow the six studies](STUDIES.md) to see how the answer changes when we change what an observer may inspect.
+A collision supplies two concrete histories that make a requested answer impossible from the specified observation alone. A timeout leaves the question open. [Follow the seven studies](STUDIES.md) to see how the answer changes when we change what an observer may inspect.
 
 WISP PEACHES is named for Wisp. 🐾

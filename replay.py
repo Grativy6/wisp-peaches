@@ -12,7 +12,7 @@ import tempfile
 from checks import page
 
 HERE = Path(__file__).resolve().parent
-BASE = "ReceiptRows Capacity Wisp Questions Minimum Packing Winners TwoBits Curtain Refusal Consent"
+BASE = "ReceiptRows Capacity Wisp Questions Minimum Packing Winners TwoBits Curtain Refusal Consent Switch"
 FILMS = "Films Census Evidence FullHistory"
 WINNERS = "[76657, 76766, 79105, 79324]"
 
@@ -56,7 +56,7 @@ def proofs(root, films, kernels):
     pin = (HERE / "lean-toolchain").read_text().strip().split(":v")[-1]
     require("version " + pin + "," in version, "Check the Lean toolchain pin")
     expected = (HERE / "checks" / "theorems.txt").read_text().splitlines()
-    require(len(set(expected)) == len(expected) == 68, "Unexpected theorem inventory")
+    require(len(set(expected)) == len(expected) == 80, "Unexpected theorem inventory")
     audit = {}
     for label, group in [("Base", BASE), ("Movies", FILMS)]:
         longer = label == "Movies"
@@ -117,7 +117,8 @@ def programs(root, records, lean_winners):
                   "324 fixed pairs collide, 12 adaptive identifications, 11 blind",
                   "17682 histories, 6428 singletons, maximum 729",
                   "Refusal: 16 early stops, 4 winners, 2 of 16 labels per winner recover the answer",
-                  "Consent: 16 records, swapped input gave 3 false grants and 1 missed grant"]:
+                  "Consent: 16 records, swapped input gave 3 false grants and 1 missed grant",
+                  "Switch: 2 losing words, 16 matching frames and destinations, 4 final source mismatches"]:
         require(check in tests, check)
     curtain = compile_vm("curtain.rs", "curtain")
     run(root, curtain, "--self-test", echo=True)

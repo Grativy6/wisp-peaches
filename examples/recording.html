@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Watch the last write · WISP PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--cream:#f9f5ec;--ink:#1c332e;--muted:#53655c;--green:#165c4b;--peach:#ffb383;--line:#d1d6c9;--mono:ui-monospace,monospace}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:20px clamp(12px,4vw,42px) 36px}
+header,.bar,header b,label{display:flex;align-items:center;gap:10px}
+header,.bar{justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:12px}
+header b{font-size:.9rem;letter-spacing:.09em}
+small{font:700 .75rem/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--muted)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06}
+h1{font-size:clamp(2.3rem,5.6vw,4.1rem);letter-spacing:-.055em;margin:23px 0 8px}
+h1 em{color:var(--green)}
+h2{font-size:1.7rem;letter-spacing:-.03em;margin:0}
+p{margin:0}
+.intro{max-width:690px;font-size:1.05rem;color:var(--muted)}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 10px}
+button{border:1px solid #acbcb4;border-radius:10px;background:#fffdf7;color:inherit;font:650 1rem/1.4 system-ui,sans-serif;cursor:pointer;padding:9px 4px}
+button span{display:block;font:500 .85rem/1.5 var(--mono)}
+button:hover{border-color:var(--green);box-shadow:0 1px 0 var(--green)}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+:focus-visible{outline:3px solid #db622b;outline-offset:3px}
+#rule{font-size:.94rem}
+section{background:#173a33;color:#fff9ec;border-radius:18px;margin:15px 0;padding:14px clamp(10px,3vw,25px) 20px}
+label{cursor:pointer;min-height:42px;font-size:.94rem;font-weight:600}
+input{width:19px;height:19px;accent-color:var(--peach);margin:0}
+input:focus-visible{outline-color:var(--peach)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:10px 0 16px;padding:12px 0;background:#ffffff0c;border-radius:10px}
+dl div+div{border-left:1px solid #ffffff30}
+dt,.key{font-size:.9rem;color:#cee3d6}
+dd{margin:3px 0 0;font:650 clamp(1.25rem,3vw,1.65rem)/1.2 var(--mono)}
+dd.miss{color:var(--peach)}
+table{width:100%;border-collapse:collapse;text-align:center;font:1.08rem/1.4 var(--mono);table-layout:fixed}
+th,td{padding:8px 0;border-bottom:1px solid #ffffff30}
+thead th{font:600 .88rem/1.45 system-ui,sans-serif;color:#cee3d6}
+th:first-child{text-align:left}
+th span,.source{display:block;font:500 .84rem/1.45 var(--mono);color:#cee3d6}
+.source{margin-top:4px}
+td:last-child{font-weight:bold;background:#ffffff09}
+td mark,.source.miss{background:var(--peach);color:#402411;border-radius:4px;font-weight:bold}
+.source.miss{width:3em;margin-inline:auto}
+.key{margin-top:12px}
+#result{font-size:1.03rem;margin-top:8px}
+details{color:var(--muted);font-size:.92rem}
+summary{cursor:pointer;font-weight:650;color:var(--green)}
+details p{max-width:760px;margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:610px){
+  header small{font-size:.66rem}header b{font-size:.78rem;gap:6px}
+  header svg{width:32px;height:32px}
+  .choices{grid-template-columns:repeat(2,1fr);gap:6px;margin-top:12px}
+  button{padding:6px 4px;font-size:.94rem}
+  section{padding-block:14px}.bar{gap:4px}
+  .intro,#result{font-size:.98rem}h2{font-size:1.45rem}
+  dt{font-size:.78rem;line-height:1.2}dl{margin:6px 0 8px}
+  dl div{display:flex;flex-direction:column;justify-content:space-between;padding:0 3px}
+  table{font-size:.95rem}
+  thead th,th span,.source{font-size:.74rem}
+  th:first-child{width:18%}th:last-child{width:14%}
+}
+</style>
+<main>
+<header><b><svg width="40" height="38" viewBox="0 0 44 42" aria-hidden="true"><path fill="#173a33" d="M3 22 5 2 17 10Q22 9 27 10L39 2 41 22Q42 39 22 39T3 22"/><path fill="#fff9ed" d="M13 34 22 19 31 34Q22 41 13 34"/><g fill="#ffba81"><ellipse cx="13" cy="21" rx="3.3" ry="2"/><ellipse cx="31" cy="21" rx="3.3" ry="2"/><path d="M19 29h6l-3 3Z"/></g></svg> WISP PEACHES</b><small>VM 0 &nbsp; / &nbsp; Study 07</small></header>
+<h1>Watch the <em>last write.</em></h1>
+<p class="intro">Left and Right each miss one answer. Can they take turns and match every bit of the reference recording? Try each program on its own, then let them share the work.</p>
+<div class="choices" role="group" aria-label="Which program runs?">
+<button data-mode="reference">Reference<span>76657</span></button>
+<button data-mode="left">Left<span>76656</span></button>
+<button data-mode="right">Right<span>76659</span></button>
+<button data-mode="turns">Take turns<span>By initial A</span></button>
+</div>
+<p id="rule"></p>
+<section aria-labelledby="title">
+<div class="bar">
+<h2 id="title">Matches with 76657</h2>
+<label><input type="checkbox" id="sources">Show source addresses</label>
+</div>
+<dl>
+<div><dt>Cell bits</dt><dd id="bits"></dd></div>
+<div><dt>Write destinations</dt><dd id="destinations"></dd></div>
+<div><dt>Answers</dt><dd id="answers"></dd></div>
+</dl>
+<table aria-label="Cell values after each write on all four inputs" aria-describedby="key">
+<thead><tr id="head"></tr></thead>
+<tbody id="runs"></tbody>
+</table>
+<p class="key" id="key">Each group shows A, B, C after the numbered write. The arrow points to the cell written. Final C gives the answer. Word labels are shown for you. The judge sees only the inputs, cell values and destinations.</p>
+<p id="result" role="status"></p>
+</section>
+<details>
+<summary>How does VM 0 make a recording?</summary>
+<p>Load the input into A and B. Start C at zero. Each write reads two cells, then stores their NAND in one cell. NAND gives zero only when both old bits are one. A write counts even if the bit stays the same.</p>
+<p>This page runs each program locally. Four inputs × four writes × three cells give 48 recorded bits. The final answers are already among those bits. The judge also gets the write destinations. Only the reader gets the program numbers and optional source addresses.</p>
+</details>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const words = {reference:76657, left:76656, right:76659};
+const names = {reference:'Reference', left:'Left', right:'Right'};
+const pairs = ['AA','AB','AC','BB','BC','CC'];
+const inputs = ['00','01','10','11'];
+let mode = 'turns';
+
+// The host chooses once from the original input, before any writes.
+function choose(ab) {
+  if (mode === 'turns') return ab[0] === '0' ? words.right : words.left;
+  return words[mode];
+}
+
+function run(word, ab) {
+  const cells = {A:Number(ab[0]), B:Number(ab[1]), C:0};
+  const frames = [];
+  for (let place = 3; place >= 0; place--) {
+    const digit = Math.floor(word / 18**place) % 18;
+    const dest = 'ABC'[Math.floor(digit / 6)];
+    const pair = pairs[digit % 6];
+    const [x,y] = pair;
+    cells[dest] = 1 - cells[x] * cells[y];
+    frames.push({dest, pair, bits:[cells.A,cells.B,cells.C]});
+  }
+  return frames;
+}
+
+function add(parent, tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+function score(id, matches, total) {
+  $(id).textContent = matches + '/' + total;
+  $(id).classList.toggle('miss', matches !== total);
+}
+
+function draw() {
+  const sources = $('sources').checked;
+  const buttons = document.querySelectorAll('[data-mode]');
+  for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+  $('rule').textContent = mode === 'turns'
+    ? 'Before each run the host chooses Right if A starts at 0 and Left if A starts at 1.'
+    : names[mode] + ' runs on all four inputs. The reference answers 1 exactly when A and B start out different.';
+
+  const head = $('head');
+  head.replaceChildren();
+  add(add(head,'th','Input AB'),'span','Word');
+  // All three words share the same write destinations.
+  const reference = run(words.reference, inputs[0]);
+  reference.forEach(({dest,pair},i) => {
+    const th = add(head,'th',(i+1) + ' → ' + dest);
+    if (sources) add(th,'span','Ref ' + pair);
+  });
+  add(head,'th','Final C');
+
+  let bits = 0, destinations = 0, answers = 0, changed = 0;
+  const missed = [];
+  $('runs').replaceChildren();
+  for (const ab of inputs) {
+    const word = choose(ab);
+    const actual = run(word,ab), expected = run(words.reference,ab);
+    const row = $('runs').insertRow();
+    row.dataset.input = ab;
+    const label = add(row,'th',ab);
+    label.scope = 'row';
+    add(label,'span',word);
+    actual.forEach(({bits:state,dest,pair},i) => {
+      const cell = row.insertCell();
+      if (dest === expected[i].dest) destinations++;
+      state.forEach((bit,j) => {
+        if (bit === expected[i].bits[j]) {
+          bits++;
+          cell.append(String(bit));
+        } else {
+          add(cell,'mark',bit);
+        }
+      });
+      const different = pair !== expected[i].pair;
+      if (different) changed++;
+      if (sources) add(cell,'span',pair).className = different ? 'source miss' : 'source';
+    });
+    const answer = actual[3].bits[2], target = expected[3].bits[2];
+    const out = row.insertCell();
+    if (answer === target) {
+      answers++;
+      out.textContent = answer;
+    } else {
+      add(out,'mark',answer);
+      missed.push('On ' + ab + ', ' + names[mode] + ' writes ' + answer + ' to C at write 4. The reference writes ' + target + '.');
+    }
+  }
+  score('bits',bits,inputs.length * 4 * 3);
+  score('destinations',destinations,inputs.length * 4);
+  score('answers',answers,inputs.length);
+  let result = missed.join(' ') || 'Every frame, destination and answer matches.';
+  if (sources) {
+    result += changed
+      ? ' Only the last source pair differs in all four runs. Compare the highlighted pairs with AB in the reference.'
+      : ' All source pairs match too.';
+    if (mode === 'turns') result += ' After write 3, A is 1 whenever Right reads BB, and B is 1 whenever Left reads AA. Each gets the same NAND result as AB on its own inputs.';
+  } else if (mode === 'turns') {
+    result += ' Show the source addresses to see where the programs differ.';
+  }
+  $('result').textContent = result;
+}
+
+for (const b of document.querySelectorAll('[data-mode]')) {
+  b.onclick = () => { mode = b.dataset.mode; draw() };
+}
+$('sources').onchange = draw;
+draw();
+</script>
+</html>

@@ -1,8 +1,8 @@
-# Six questions for one machine
+# Seven questions for one machine
 
 [VM 0](README.md) · [Offline lab](examples/index.html) · [Proof and test map](MAP.md)
 
-All six experiments keep the same instruction set. Changing one detail of the observation can change which conclusions are earned.
+All seven experiments keep the same instruction set. Changing one detail of the observation can change which conclusions are earned.
 
 ## 01 · How many programs solve the pairing problem?
 
@@ -69,3 +69,33 @@ Keep the first three instructions of 76657. Change the last one to C ← NAND C 
 What if the requester’s word “please” supplies B instead? The program still computes AND perfectly. Across two wordings, two possible conditions and four possible replies, [Rust](vm/history.rs) finds three false grants and one missed grant. The old footer still reports XOR, which reverses the reply bit when A is true.
 
 [Lean](lean/Consent.lean) proves the rule on supplied records and exhibits both mistakes. A person still has to determine whether the record is authentic, current, scoped to the intended action and made with a genuine opportunity to decline. The exercise performs no external action.
+
+<a id="study-07"></a>
+## 07 · Can two losing programs reproduce a winner’s whole recording?
+
+[Watch the last write](examples/recording.html) · [Lean proof](lean/Switch.lean) · [Rust test](vm/history.rs)
+
+Keep every cell after every write, including writes that leave the cell unchanged. Add every destination and the final answer. Label each run with its original input. Hide the program identity and source addresses. The host may choose a word before each run. That word stays fixed for all four writes.
+
+**Two losing words are necessary and sufficient.** A single fixed word matching the recording would give all four correct answers. Study 04 proves that makes it a winner. Now take Left (76656), which fails only on 01, and Right (76659), which fails only on 10. Choose Right when the original A is zero and Left otherwise.
+
+| Input AB | Word | After C | After A | After B | After C | Last sources |
+| --- | --- | --- | --- | --- | --- | --- |
+| 00 | Right | 001 | 101 | 111 | 110 | BB |
+| 01 | Right | 011 | 111 | 101 | 101 | BB |
+| 10 | Left | 101 | 001 | 011 | 011 | AA |
+| 11 | Left | 110 | 110 | 110 | 110 | AA |
+
+Each three-digit entry lists ABC. Run **76657** on each input and you get the exact same four post-write columns. Word and Last sources are annotations outside the recording. All **48 cell bits** and **16 destinations** agree. The four answers already sit in the last C column.
+
+### Why the last write works
+
+All three words begin with the same three instructions. The reference finishes by writing NAND(A,B) to C. Right uses NAND(B,B) when A has become 1. Left uses NAND(A,A) when B has become 1. In either case the final write agrees with the reference.
+
+The mixed inputs force the two choices. Either losing word works on 00 and 11. If the selector sees only the original A, the rule above is unique. Lean proves both directions in `route_iff` and `first_bit_iff`.
+
+### What catches the switch?
+
+Any judge that accepts every fixed winner on this recording must accept this switch, even though no winning word ran. This is `no_provenance`. Study 03 counted histories with a fixed word across all inputs. Here the host chooses between runs.
+
+One extra bit from a trusted observer will catch **this pair**. Did the final gate read the same cell twice? Both losers did so on every input. All four winners read two distinct cells. A negative answer alone still cannot certify a winner. Word 76658 reads two different cells and loses.

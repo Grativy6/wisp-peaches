@@ -184,3 +184,37 @@ fn consent() {
     assert_eq!((cases, false_grants, missed_grants), (16, 3, 1));
     println!("Consent: {cases} records, swapped input gave {false_grants} false grants and {missed_grants} missed grant");
 }
+
+// Wispy PEACHES 07. Choose once using the initial A. Keep the source
+// pairs separate from the visible post-write cells and destinations.
+#[test]
+fn switch() {
+    const MISSES_01: u32 = 76_656;
+    const MISSES_10: u32 = 76_659;
+    for x in [false, true] {
+        let chosen = if x { MISSES_01 } else { MISSES_10 };
+        for y in [false, true] {
+            assert_eq!(run(MISSES_01, x, y), Some(x && !y));
+            assert_eq!(run(MISSES_10, x, y), Some(!x && y));
+            let trace = |word| {
+                let mut frames = Vec::new();
+                let mut pairs = Vec::new();
+                let answer = super::observe(word, x, y, |digit, cells| {
+                    frames.push((digit / 6, cells));
+                    pairs.push(SOURCES[usize::from(digit % 6)]);
+                });
+                assert_eq!(answer, Some(x ^ y));
+                assert_eq!(frames.len(), 4);
+                (frames, pairs)
+            };
+            let (expected, winner_pairs) = trace(super::WORD);
+            let (actual, chosen_pairs) = trace(chosen);
+            assert_eq!(actual, expected);
+            assert_eq!(chosen_pairs[..3], winner_pairs[..3]);
+            assert_ne!(chosen_pairs[3], winner_pairs[3]);
+        }
+    }
+    println!(
+        "Switch: 2 losing words, 16 matching frames and destinations, 4 final source mismatches"
+    );
+}
