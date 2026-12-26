@@ -6,6 +6,8 @@ What can the next person recover from the evidence you kept? WISP starts with a 
 
 **[07 · Watch the last write](examples/recording.html)** — Two failing programs take turns. Between them they match all 48 recorded cell values and all 16 write destinations of a winner. Open the page locally and check **Show source addresses** to catch them. [Read the argument](STUDIES.md#study-07) · [Lean proof](lean/Switch.lean)
 
+**[One application · The same 348 approvals?](checks/PAIRED-ORDERS.md)** Feed VM 0 the two decisions for each of 720 labeled review orders. It finds 48 changes. A one-bit program change misses 24. Sorting the answers separately hides them all. [Inspect the paired inputs](checks/pairs.tsv) · [Replay both controls](vm/review.rs)
+
 ## Try two divisions of 17
 
 Write down the quotient and remainder of each division. Then separate the columns and sort each column on its own.

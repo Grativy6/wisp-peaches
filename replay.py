@@ -120,6 +120,15 @@ def programs(root, records, lean_winners):
                   "Consent: 16 records, swapped input gave 3 false grants and 1 missed grant",
                   "Switch: 2 losing words, 16 matching frames and destinations, 4 final source mismatches"]:
         require(check in tests, check)
+    paired = HERE / "checks/pairs.tsv"
+    require(sha256(paired.read_bytes()).hexdigest() ==
+            "642a5726f6a8ad8379390a6e4c8f0b7dbddc80088b3289326a6bcdd5e3fda03f",
+            "Decision basket 43 fixture differs")
+    shutil.copyfile(paired, root / "pairs.tsv")
+    review = compile_vm("review.rs", "review", "--test")
+    sample = run(root, review, "--exact", "same_score", "--nocapture", echo=True)
+    require("720 labeled orders, 48 changes, 24 missed by the control, 0 seen after separate sorting" in sample,
+            "Decision basket 43 replay")
     curtain = compile_vm("curtain.rs", "curtain")
     run(root, curtain, "--self-test", echo=True)
     for good in ("76657", "76766", "79105", "79324"):
