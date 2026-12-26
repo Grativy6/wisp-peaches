@@ -6,6 +6,7 @@
 
 | Follow a question | Definition or proof | Executable check |
 | --- | --- | --- |
+| Did these two policies approve the same orders? | [Decision basket 43](checks/PAIRED-ORDERS.md) · 26 December 2026. Hearthline for Chris Pang’s paired-study update. This application uses the existing VM. | [720 inputs](checks/pairs.tsv) · [Comparison and controls](vm/review.rs) |
 | Which rows could have produced these piles? | [Receipts](lean/ReceiptRows.lean) · [Exact tie condition](lean/Questions.lean) | [Three host questions](vm/ask.rs) |
 | What fits in three cells? | [VM](lean/Wisp.lean) · [Minimum](lean/Minimum.lean) · [Finite injection bound](lean/Capacity.lean) · [Address width](lean/Packing.lean) | [Packed NAND machine](vm/wisp.rs) |
 | Which word ran? | [01 · Winners](lean/Winners.lean) · [02 · Adaptive readings](lean/TwoBits.lean) | [Interpreter tests](vm/wisp.rs) · [Cell observations](vm/history.rs) |
